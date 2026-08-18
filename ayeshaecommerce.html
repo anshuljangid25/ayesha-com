@@ -1,4 +1,8 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+out = Path("/mnt/data/EA-Commerce-by-Ayesha-Final-Website.html")
+
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -537,4 +541,9 @@ document.querySelector('.menu')?.addEventListener('click',()=>{
 });
 </script>
 </body>
-</html>
+</html>'''
+
+out.write_text(html, encoding="utf-8")
+print(f"Created: {out}")
+print("Built as a real HTML/CSS/JS website — no generated image files and no image-generation tool used.")
+print("Includes Flipkart, Amazon, AJIO, Ecom Marketing, marketplace management, PPC, SEO, A+ Content, creative/video, and CRO.")
