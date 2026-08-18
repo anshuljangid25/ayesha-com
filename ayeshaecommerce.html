@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F8F3EC">
+<title>EA Commerce by Ayesha | E-commerce Growth Studio</title>
+<meta name="description" content="EA Commerce by Ayesha is an e-commerce growth studio for D2C brands, marketplaces and performance-led growth across Amazon, Flipkart, AJIO and more.">
+
+<style>
+:root{
+  --cream:#F8F3EC;
+  --cream-2:#FBF8F3;
+  --paper:#FFFDF9;
+  --burgundy:#65001E;
+  --burgundy-2:#7A1231;
+  --ink:#4E0A20;
+  --muted:#765D65;
+  --line:rgba(101,0,30,.14);
+  --rose:#EEDDD8;
+  --rose-2:#F4E8E2;
+  --shadow:0 22px 55px rgba(76,26,37,.10);
+  --radius:28px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(circle at 88% 12%, rgba(238,221,216,.55), transparent 25%),
+    radial-gradient(circle at 12% 65%, rgba(255,255,255,.85), transparent 30%),
+    var(--cream);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1390px,calc(100% - 56px));margin:auto}
+
+/* ---------- navigation ---------- */
+.nav-wrap{padding:22px 0 0;position:relative;z-index:20}
+.nav{
+  min-height:88px;
+  background:rgba(255,253,249,.92);
+  border:1px solid rgba(101,0,30,.10);
+  border-radius:48px;
+  box-shadow:0 16px 38px rgba(67,20,31,.10);
+  display:flex;align-items:center;
+  padding:12px 18px 12px 22px;
+  backdrop-filter:blur(18px);
+}
+.brand{display:flex;align-items:center;gap:16px;min-width:330px}
+.brand-mark{
+  width:62px;height:62px;border-radius:50%;
+  background:var(--burgundy);color:#fffaf5;
+  display:grid;place-items:center;
+  font:400 32px/1 Georgia,serif;
+  letter-spacing:-3px;
+  box-shadow:0 8px 20px rgba(101,0,30,.22);
+}
+.brand-name{font:400 28px/1 Georgia,serif;letter-spacing:1px;color:var(--burgundy)}
+.brand-script{font:italic 18px/1.2 Georgia,serif;margin-top:3px;color:var(--burgundy)}
+.nav-links{display:flex;align-items:center;justify-content:center;gap:30px;flex:1}
+.nav-links a{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--ink);position:relative;padding:26px 0}
+.nav-links a.active:after{content:"";position:absolute;bottom:11px;left:50%;width:6px;height:6px;border-radius:50%;background:var(--burgundy);transform:translateX(-50%)}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.btn{
+  border:0;border-radius:999px;padding:17px 27px;
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  font-size:13px;font-weight:800;letter-spacing:.03em;
+  cursor:pointer;transition:.35s var(--ease);
+}
+.btn-primary{background:var(--burgundy);color:#fffaf5;box-shadow:0 10px 24px rgba(101,0,30,.18)}
+.btn-primary:hover{transform:translateY(-3px);background:var(--burgundy-2);box-shadow:0 16px 30px rgba(101,0,30,.22)}
+.menu{
+  width:58px;height:58px;border:0;border-radius:50%;background:var(--burgundy);color:white;
+  display:grid;place-items:center;cursor:pointer;font-size:25px;line-height:1;
+}
+.mobile-menu{display:none}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 34px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;min-height:690px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:12px 19px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,253,249,.7);font-size:14px;font-weight:700;
+  color:var(--ink);margin-bottom:28px;
+}
+.eyebrow .star{font-size:19px}
+.hero h1{
+  font:400 clamp(58px,6.3vw,96px)/.94 Georgia,serif;
+  letter-spacing:-4px;color:var(--burgundy);
+  max-width:760px;
+}
+.hero h1 em{font-style:italic}
+.hero-rule{display:flex;align-items:center;gap:13px;margin:32px 0 24px}
+.hero-rule span:first-child{font-size:20px}.hero-rule span:last-child{height:1px;background:var(--line);flex:1}
+.hero-copy{max-width:650px;font-size:19px;line-height:1.72;color:var(--muted)}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap;margin-top:31px}
+.btn-outline{border:1px solid var(--burgundy);background:transparent;color:var(--burgundy)}
+.btn-outline:hover{background:var(--burgundy);color:#fffaf5;transform:translateY(-3px)}
+.trust-mini{display:flex;align-items:center;gap:18px;margin-top:40px}
+.avatars{display:flex}.avatar{width:43px;height:43px;border-radius:50%;border:3px solid var(--cream);background:linear-gradient(135deg,#4f1524,#e6b4a9);margin-left:-8px}.avatar:first-child{margin-left:0}
+.trust-mini strong{font-size:14px;display:block;color:var(--burgundy)}.trust-mini span{font-size:13px;color:var(--muted)}
+
+/* ---------- dashboard visual ---------- */
+.hero-visual{position:relative;min-height:650px}
+.visual-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  width:100%;max-width:760px;margin-left:auto;position:relative;z-index:2;
+}
+.metric-card{
+  min-height:185px;background:rgba(255,253,249,.92);border:1px solid var(--line);
+  border-radius:22px;padding:23px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.metric-card.large{min-height:205px}
+.metric-label{font-size:14px;color:var(--ink);font-weight:700}
+.metric-value{font:400 34px/1.1 Georgia,serif;color:var(--burgundy);margin-top:12px}
+.metric-change{font-size:12px;color:var(--muted);margin-top:8px}
+.arrow{
+  position:absolute;right:20px;top:20px;width:43px;height:43px;border-radius:50%;
+  display:grid;place-items:center;background:var(--rose-2);color:var(--burgundy);font-size:22px
+}
+.chart{position:absolute;left:20px;right:20px;bottom:15px;height:62px}
+.chart svg{width:100%;height:100%;overflow:visible}
+.product-card{
+  grid-column:2;grid-row:1 / span 2;
+  min-height:410px;border-radius:28px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 70% 18%, rgba(255,255,255,.75), transparent 25%),
+    linear-gradient(145deg,#eadccf,#d7c1a9 55%,#eee4d9);
+  border:1px solid rgba(101,0,30,.10);box-shadow:var(--shadow);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.product-stage{position:absolute;inset:0;background:radial-gradient(circle at 40% 75%,rgba(255,255,255,.9),transparent 28%)}
+.bottle{
+  position:relative;width:126px;height:220px;margin-bottom:58px;border-radius:20px 20px 28px 28px;
+  background:linear-gradient(90deg,#3b180f,#6f2d16 48%,#2b130e);
+  box-shadow:18px 22px 28px rgba(64,31,17,.28);z-index:2;
+}
+.bottle:before{content:"";position:absolute;width:60px;height:70px;left:33px;top:-58px;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#b99567,#d7bd8e,#a47b4f);box-shadow:0 0 0 4px rgba(83,44,18,.10)}
+.bottle:after{content:"LUMÉRA\A GLOW SERUM";white-space:pre;text-align:center;position:absolute;left:17px;right:17px;top:83px;padding:13px 4px;border:1px solid rgba(245,220,175,.55);color:#f4ddbd;font:11px/1.5 Georgia,serif;letter-spacing:1px}
+.stage-stone{position:absolute;bottom:0;width:84%;height:100px;border-radius:18px 18px 0 0;background:linear-gradient(135deg,#eee8df,#cfc2b1);box-shadow:0 -20px 50px rgba(89,65,45,.12)}
+.seal{
+  position:absolute;right:-8px;bottom:-8px;width:125px;height:125px;border:1px solid var(--burgundy);
+  border-radius:50%;display:grid;place-items:center;color:var(--burgundy);background:rgba(255,253,249,.72);font:42px Georgia,serif;z-index:4;
+}
+.market-strip{
+  grid-column:1 / -1;background:rgba(255,253,249,.9);border:1px solid var(--line);
+  border-radius:22px;min-height:118px;padding:21px 28px;box-shadow:var(--shadow);
+}
+.market-title{font-size:14px;font-weight:800;color:var(--burgundy);margin-bottom:20px}
+.market-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.market{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:22px;color:#111}
+.market.flip{color:#0875d1;font-style:italic}.market.ajio{letter-spacing:1px}.market.more{font-size:14px;font-weight:600;color:var(--muted)}
+
+/* ---------- trust bar ---------- */
+.trusted{padding:34px 0 74px}
+.trusted-inner{background:rgba(255,253,249,.7);border:1px solid var(--line);border-radius:22px;padding:24px 36px;display:flex;align-items:center;gap:35px;overflow:hidden}
+.trusted-title{font-size:13px;font-weight:800;color:var(--burgundy);white-space:nowrap}
+.trusted-logos{display:flex;align-items:center;justify-content:space-around;gap:48px;flex:1;color:var(--burgundy)}
+.trusted-logos span{font-size:22px;font-weight:800;white-space:nowrap}
+
+/* ---------- sections ---------- */
+.section{padding:100px 0}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:50px}
+.section-kicker{font-size:12px;letter-spacing:.18em;font-weight:800;color:var(--burgundy);text-transform:uppercase;margin-bottom:13px}
+.section-title{font:400 clamp(42px,5vw,70px)/.98 Georgia,serif;color:var(--burgundy);letter-spacing:-2px}
+.section-title em{font-style:italic}
+.section-desc{max-width:500px;color:var(--muted);line-height:1.7;font-size:16px}
+
+/* services */
+.services{background:rgba(238,221,216,.28)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{
+  background:rgba(255,253,249,.8);border:1px solid var(--line);border-radius:24px;padding:30px;min-height:240px;
+  transition:.45s var(--ease);box-shadow:0 10px 30px rgba(76,26,37,.05)
+}
+.service:hover{transform:translateY(-8px);box-shadow:var(--shadow);background:var(--paper)}
+.service-icon{width:48px;height:48px;border-radius:50%;background:var(--rose-2);display:grid;place-items:center;color:var(--burgundy);font-size:20px;margin-bottom:24px}
+.service h3{font:400 25px Georgia,serif;color:var(--burgundy);margin-bottom:12px}
+.service p{font-size:14px;line-height:1.7;color:var(--muted)}
+
+/* results */
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.result-card{background:var(--burgundy);color:#fff8f2;border-radius:30px;padding:38px;min-height:300px;position:relative;overflow:hidden}
+.result-card.light{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.result-number{font:400 62px Georgia,serif;color:inherit}.result-card p{color:inherit;opacity:.75;max-width:370px;line-height:1.7;margin-top:12px}
+.result-card .mini-chart{position:absolute;left:38px;right:38px;bottom:32px;height:70px}
+.result-card .mini-chart svg{width:100%;height:100%}
+
+/* process */
+.process{background:var(--burgundy);color:#fff8f2}
+.process .section-kicker,.process .section-title{color:#fff8f2}.process .section-desc{color:rgba(255,248,242,.7)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.17)}
+.step{padding:34px;background:rgba(101,0,30,.8);min-height:260px}.step-no{font:italic 18px Georgia,serif;opacity:.7}.step h3{font:400 26px Georgia,serif;margin:55px 0 12px}.step p{font-size:13px;line-height:1.7;opacity:.7}
+
+/* portfolio */
+.portfolio-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.work-card{min-height:420px;border-radius:28px;border:1px solid var(--line);background:var(--paper);padding:30px;position:relative;overflow:hidden}
+.work-card.tall{min-height:520px}
+.work-top{display:flex;justify-content:space-between;align-items:start;position:relative;z-index:2}
+.work-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--burgundy)}
+.work-title{font:400 35px Georgia,serif;color:var(--burgundy);max-width:460px;margin-top:12px}
+.work-art{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(135deg,#f2e6de,#dcc3b7);overflow:hidden}
+.work-art:before{content:"";position:absolute;width:180px;height:260px;border-radius:24px 24px 50px 50px;right:18%;bottom:-15px;background:linear-gradient(90deg,#35120d,#74311e,#3a160f);transform:rotate(9deg);box-shadow:25px 20px 40px rgba(50,20,15,.2)}
+.work-art:after{content:"EA";position:absolute;right:7%;bottom:12%;font:100px Georgia,serif;color:rgba(101,0,30,.18)}
+.work-stack{display:grid;gap:20px}
+
+/* insights */
+.insights{background:rgba(238,221,216,.25)}
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.insight{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.insight-visual{height:190px;background:linear-gradient(135deg,#efe2db,#d8c0b3);position:relative}
+.insight-visual:after{content:"EA";position:absolute;right:20px;bottom:-10px;font:100px Georgia,serif;color:rgba(101,0,30,.18)}
+.insight-body{padding:25px}.insight-body small{color:var(--burgundy);font-weight:800}.insight-body h3{font:400 25px Georgia,serif;color:var(--burgundy);margin:11px 0}.insight-body p{font-size:14px;line-height:1.65;color:var(--muted)}
+
+/* CTA */
+.cta-section{padding:110px 0}
+.cta-box{border-radius:36px;background:var(--burgundy);color:#fff8f2;padding:70px;display:flex;justify-content:space-between;align-items:center;gap:40px;box-shadow:0 30px 70px rgba(101,0,30,.18);position:relative;overflow:hidden}
+.cta-box:after{content:"EA";position:absolute;right:50px;bottom:-70px;font:260px Georgia,serif;color:rgba(255,255,255,.045)}
+.cta-box h2{font:400 clamp(46px,5vw,72px)/.95 Georgia,serif;max-width:760px;position:relative;z-index:2}
+.cta-box p{max-width:600px;color:rgba(255,248,242,.7);line-height:1.7;margin-top:20px;position:relative;z-index:2}
+.cta-box .btn{background:#fff8f2;color:var(--burgundy);position:relative;z-index:2;white-space:nowrap}
+
+/* footer */
+footer{padding:35px 0 50px;border-top:1px solid var(--line)}
+.footer-row{display:flex;justify-content:space-between;gap:30px;align-items:center}
+.footer-brand{font:400 27px Georgia,serif;color:var(--burgundy)}.footer-brand small{display:block;font:italic 15px Georgia,serif}.footer-links{display:flex;gap:25px;font-size:13px;color:var(--muted)}.copyright{font-size:12px;color:#957C83}
+
+/* ---------- text reveal ---------- */
+.reveal{opacity:0;transform:translateY(28px);filter:blur(4px);transition:opacity .85s var(--ease),transform .85s var(--ease),filter .85s var(--ease)}
+.reveal.visible{opacity:1;transform:none;filter:none}
+.delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}.delay-3{transition-delay:.24s}.delay-4{transition-delay:.32s}
+
+/* ---------- responsive ---------- */
+@media(max-width:1120px){
+  .brand{min-width:270px}.nav-links{gap:17px}.nav-links a{font-size:12px}
+  .hero-grid{grid-template-columns:1fr}.hero-visual{max-width:850px;margin:auto}.hero h1{max-width:850px}
+}
+@media(max-width:850px){
+  .container{width:min(100% - 30px,700px)}
+  .nav{border-radius:28px;padding:10px 12px}.brand{min-width:0;flex:1}.brand-mark{width:52px;height:52px;font-size:27px}.brand-name{font-size:22px}.brand-script{font-size:14px}
+  .nav-links,.nav-actions .btn{display:none}.mobile-menu{display:grid}.nav-actions{margin-left:auto}
+  .hero{padding-top:50px}.hero-grid{min-height:0;gap:40px}.hero h1{font-size:clamp(50px,13vw,78px);letter-spacing:-3px}.hero-copy{font-size:17px}
+  .hero-visual{min-height:0}.visual-grid{grid-template-columns:1fr 1fr}.product-card{grid-column:1 / -1;grid-row:auto;min-height:340px}.market-strip{grid-column:1 / -1}.market-list{grid-template-columns:repeat(2,1fr)}
+  .trusted-inner{flex-direction:column;align-items:flex-start}.trusted-logos{width:100%;gap:22px;flex-wrap:wrap;justify-content:flex-start}
+  .section-head{display:block}.section-desc{margin-top:18px}.service-grid,.insight-grid{grid-template-columns:1fr 1fr}.results-grid,.portfolio-grid{grid-template-columns:1fr}.process-grid{grid-template-columns:1fr 1fr}
+  .cta-box{padding:48px 32px;display:block}.cta-box .btn{margin-top:28px}.footer-row{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:560px){
+  .brand-name{font-size:19px}.brand-script{font-size:12px}.brand-mark{width:48px;height:48px}.menu{width:48px;height:48px}
+  .hero-buttons .btn{width:100%}.trust-mini{margin-top:30px}
+  .visual-grid{grid-template-columns:1fr}.metric-card,.metric-card.large{min-height:170px}.product-card{grid-column:auto}.market-strip{grid-column:auto}
+  .market-list{grid-template-columns:1fr 1fr}.trusted-logos span{font-size:17px}
+  .service-grid,.insight-grid,.process-grid{grid-template-columns:1fr}.section{padding:75px 0}
+  .result-card{min-height:250px}.cta-box h2{font-size:45px}
+}
+</style>
+</head>
+
+<body>
+<header class="nav-wrap">
+  <div class="container">
+    <nav class="nav reveal">
+      <a href="#home" class="brand">
+        <div class="brand-mark">EA</div>
+        <div>
+          <div class="brand-name">EA COMMERCE</div>
+          <div class="brand-script">by Ayesha</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a class="active" href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#services">SERVICES</a>
+        <a href="#results">RESULTS</a>
+        <a href="#process">PROCESS</a>
+        <a href="#portfolio">PORTFOLIO</a>
+        <a href="#insights">INSIGHTS</a>
+        <a href="#contact">CONTACT</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary">START A PROJECT <span>↗</span></a>
+        <button class="menu mobile-menu" aria-label="Open menu">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow reveal"><span class="star">✦</span> LUXURY E-COMMERCE GROWTH STUDIO</div>
+      <h1 class="reveal delay-1">We Turn Stores<br>Into <em>Iconic Brands.</em></h1>
+      <div class="hero-rule reveal delay-2"><span>✦</span><span></span></div>
+      <p class="hero-copy reveal delay-2">
+        Full-funnel e-commerce growth partner across D2C, marketplaces & quick commerce.
+        Strategy, performance marketing, creative, CRO, retention and marketplace scaling engineered for profitable growth.
+      </p>
+      <div class="hero-buttons reveal delay-3">
+        <a href="#contact" class="btn btn-primary">START A PROJECT <span>↗</span></a>
+        <a href="#portfolio" class="btn btn-outline"><span>▷</span> VIEW OUR WORK</a>
+      </div>
+      <div class="trust-mini reveal delay-4">
+        <div class="avatars"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span></div>
+        <div><strong>Trusted by 100+ e-commerce brands</strong><span>to scale profitably</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal delay-2">
+      <div class="visual-grid">
+        <article class="metric-card large">
+          <div class="metric-label">Total Revenue Generated</div>
+          <div class="metric-value">₹12.8 Cr+</div>
+          <div class="metric-change">+178% vs last 90 days</div>
+          <div class="arrow">↗</div>
+          <div class="chart">
+            <svg viewBox="0 0 300 70" preserveAspectRatio="none">
+              <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#65001E" stop-opacity=".25"/><stop offset="1" stop-color="#65001E" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 60 L35 51 L70 55 L105 40 L140 48 L175 27 L210 39 L245 25 L275 31 L300 8 L300 70 L0 70Z" fill="url(#g1)"/>
+              <path d="M0 60 L35 51 L70 55 L105 40 L140 48 L175 27 L210 39 L245 25 L275 31 L300 8" fill="none" stroke="#65001E" stroke-width="2"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-stage"></div><div class="stage-stone"></div><div class="bottle"></div><div class="seal">EA</div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-label">ROAS (Ads)</div>
+          <div class="metric-value">4.6x</div>
+          <div class="metric-change">+92% vs last 90 days</div>
+          <div class="chart">
+            <svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 58 L45 50 L75 55 L110 37 L145 44 L180 23 L215 34 L250 21 L300 8" fill="none" stroke="#65001E" stroke-width="2"/></svg>
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-label">Repeat Purchase Rate</div>
+          <div class="metric-value">68%</div>
+          <div class="metric-change">+35% vs last 90 days</div>
+          <div class="chart">
+            <svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 57 L40 52 L75 55 L105 43 L140 48 L172 26 L210 35 L245 18 L300 7" fill="none" stroke="#65001E" stroke-width="2"/></svg>
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-label">AOV Growth</div>
+          <div class="metric-value">+42%</div>
+          <div class="metric-change">vs last 90 days</div>
+          <div class="chart">
+            <svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 60 L35 52 L65 55 L100 40 L140 47 L170 29 L205 38 L245 24 L300 12" fill="none" stroke="#65001E" stroke-width="2"/></svg>
+          </div>
+        </article>
+
+        <div class="market-strip">
+          <div class="market-title">MARKETPLACES WE SCALE</div>
+          <div class="market-list">
+            <div class="market flip">Flipkart <span>▣</span></div>
+            <div class="market">amazon <span style="font-size:25px">⌣</span></div>
+            <div class="market ajio">AJIO</div>
+            <div class="market more">&amp; More Marketplaces</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trusted">
+  <div class="container">
+    <div class="trusted-inner reveal">
+      <div class="trusted-title">TRUSTED BY 100+ E-COMMERCE BRANDS</div>
+      <div class="trusted-logos">
+        <span>SHOPIFY</span><span>klaviyo</span><span>∞ Meta</span><span>Google</span><span>zapier</span><span>TikTok</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="section-kicker reveal">E-COMMERCE MARKETING</div><h2 class="section-title reveal delay-1">Growth that looks<br><em>beautiful on paper.</em></h2></div>
+      <p class="section-desc reveal delay-2">We combine marketplace expertise, performance marketing, creative systems and conversion strategy into one focused growth engine.</p>
+    </div>
+    <div class="results-grid">
+      <article class="result-card reveal">
+        <div class="result-number">₹12.8 Cr+</div><p>Revenue generated across performance-led e-commerce growth programs.</p>
+        <div class="mini-chart"><svg viewBox="0 0 500 70" preserveAspectRatio="none"><path d="M0 62 L70 55 L120 59 L175 43 L220 49 L275 28 L330 38 L385 24 L440 30 L500 7" fill="none" stroke="#fff8f2" stroke-width="2"/></svg></div>
+      </article>
+      <article class="result-card light reveal delay-1">
+        <div class="result-number">4.6x</div><p>Average ROAS built through structured testing, creative iteration and marketplace-aware performance marketing.</p>
+        <div class="mini-chart"><svg viewBox="0 0 500 70" preserveAspectRatio="none"><path d="M0 62 L65 54 L120 58 L180 44 L230 48 L290 29 L345 38 L410 22 L500 8" fill="none" stroke="#65001E" stroke-width="2"/></svg></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="section-kicker reveal">WHAT WE DO</div><h2 class="section-title reveal delay-1">Ecom Marketing<br><em>That Delivers.</em></h2></div>
+      <p class="section-desc reveal delay-2">Everything an ambitious e-commerce brand needs to acquire, convert, retain and scale.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service reveal"><div class="service-icon">⌁</div><h3>Marketplace Account Management</h3><p>Flipkart, Amazon, AJIO and multi-marketplace operations, catalog, growth and profitability.</p></article>
+      <article class="service reveal delay-1"><div class="service-icon">↗</div><h3>Ad Campaigns (PPC)</h3><p>Performance campaigns built around profitable acquisition, testing, scaling and clean reporting.</p></article>
+      <article class="service reveal delay-2"><div class="service-icon">⌕</div><h3>Listings &amp; SEO Optimization</h3><p>High-converting listings, keyword architecture, merchandising and search visibility.</p></article>
+      <article class="service reveal"><div class="service-icon">A+</div><h3>A+ Content &amp; Brand Store</h3><p>Premium storefront experiences that make products easier to understand and easier to buy.</p></article>
+      <article class="service reveal delay-1"><div class="service-icon">✦</div><h3>Creative &amp; Video Production</h3><p>Performance-first creative systems for ads, product launches, social and marketplace content.</p></article>
+      <article class="service reveal delay-2"><div class="service-icon">◌</div><h3>Conversion Rate Optimization</h3><p>Landing pages, product pages, funnels and retention flows designed around measurable conversion lifts.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="section-kicker reveal">PLATFORM EXPERTISE</div><h2 class="section-title reveal delay-1">Built for every<br><em>commerce channel.</em></h2></div>
+      <p class="section-desc reveal delay-2">From D2C storefronts to the largest Indian marketplaces, EA Commerce connects every growth lever.</p>
+    </div>
+    <div class="results-grid">
+      <article class="result-card light reveal"><div class="result-number">Flipkart</div><p>Account management, catalog growth, ads, promotions, content and marketplace scaling.</p></article>
+      <article class="result-card light reveal delay-1"><div class="result-number">Amazon</div><p>Retail-ready listings, PPC, A+ Content, Brand Store and conversion-led optimization.</p></article>
+      <article class="result-card light reveal"><div class="result-number">AJIO</div><p>Marketplace merchandising, catalog presentation, growth campaigns and brand visibility.</p></article>
+      <article class="result-card reveal delay-1"><div class="result-number">Ecom</div><p>Full-funnel marketing across paid media, CRO, retention, creative and marketplace operations.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section process" id="process">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="section-kicker">OUR PROCESS</div><h2 class="section-title">Strategy first.<br><em>Scale second.</em></h2></div>
+      <p class="section-desc">A simple, measurable system designed to remove guesswork from e-commerce growth.</p>
+    </div>
+    <div class="process-grid">
+      <article class="step"><div class="step-no">01</div><h3>Audit</h3><p>We map your store, marketplace, funnel, creative, ads and retention opportunities.</p></article>
+      <article class="step"><div class="step-no">02</div><h3>Build</h3><p>We create the growth architecture, content system and channel priorities.</p></article>
+      <article class="step"><div class="step-no">03</div><h3>Test</h3><p>We run disciplined experiments across creative, offers, audiences and conversion.</p></article>
+      <article class="step"><div class="step-no">04</div><h3>Scale</h3><p>We double down on what works and turn performance into repeatable growth.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="section-kicker reveal">SELECTED WORK</div><h2 class="section-title reveal delay-1">Brands built to<br><em>be remembered.</em></h2></div>
+      <p class="section-desc reveal delay-2">A premium mix of marketplace growth, D2C performance and conversion-focused creative.</p>
+    </div>
+    <div class="portfolio-grid">
+      <article class="work-card tall reveal"><div class="work-top"><div><div class="work-label">D2C BEAUTY</div><div class="work-title">From product launch to a scalable growth engine.</div></div><span class="btn btn-outline">VIEW ↗</span></div><div class="work-art"></div></article>
+      <div class="work-stack">
+        <article class="work-card reveal delay-1"><div class="work-label">MARKETPLACE</div><div class="work-title">Amazon + Flipkart account growth system.</div></article>
+        <article class="work-card reveal delay-2"><div class="work-label">CREATIVE</div><div class="work-title">High-converting content built for performance.</div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section insights" id="insights">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="section-kicker reveal">INSIGHTS</div><h2 class="section-title reveal delay-1">Think smarter.<br><em>Sell better.</em></h2></div>
+      <p class="section-desc reveal delay-2">Practical e-commerce thinking across ads, marketplaces, creative and conversion.</p>
+    </div>
+    <div class="insight-grid">
+      <article class="insight reveal"><div class="insight-visual"></div><div class="insight-body"><small>MARKETPLACE</small><h3>How to scale Amazon without destroying margins.</h3><p>Build a marketplace system around contribution margin, not vanity revenue.</p></div></article>
+      <article class="insight reveal delay-1"><div class="insight-visual"></div><div class="insight-body"><small>PERFORMANCE</small><h3>Why your ads stop scaling after the first win.</h3><p>Creative fatigue, offer structure and landing-page friction often matter more than targeting.</p></div></article>
+      <article class="insight reveal delay-2"><div class="insight-visual"></div><div class="insight-body"><small>CREATIVE</small><h3>The premium creative system for modern e-commerce.</h3><p>Make every asset beautiful enough for the brand and useful enough for the algorithm.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div><h2>Ready to turn your store into an <em>iconic brand?</em></h2><p>Tell us what you sell, where you sell it and where you want to go. We'll map the next growth move.</p></div>
+      <a class="btn" href="mailto:hello@eacommerce.in">LET'S GROW <span>↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div class="footer-brand">EA COMMERCE <small>by Ayesha</small></div>
+    <div class="footer-links"><a href="#services">Services</a><a href="#results">Results</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></div>
+    <div class="copyright">© 2026 EA Commerce. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.08,rootMargin:'0px 0px -45px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+
+document.querySelector('.menu')?.addEventListener('click',()=>{
+  const nav=document.querySelector('.nav');
+  const links=document.querySelector('.nav-links');
+  if(!links) return;
+  const open=links.style.display==='flex';
+  links.style.display=open?'none':'flex';
+  if(!open){
+    links.style.position='absolute';
+    links.style.top='100px';
+    links.style.left='15px';
+    links.style.right='15px';
+    links.style.background='#FFFDF9';
+    links.style.border='1px solid rgba(101,0,30,.12)';
+    links.style.borderRadius='24px';
+    links.style.padding='18px';
+    links.style.flexDirection='column';
+    links.style.boxShadow='0 20px 40px rgba(76,26,37,.12)';
+  }
+});
+</script>
+</body>
+</html>
